@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ClarFries.theorem_A",
+    "ClarFries.theorem_B",
+    "ClarFries.nanotorus_A",
+    "ClarFries.nanotorus_B",
+    "ClarFries.nanotorus_fries_eq_two_clar",
+    "ClarFries.Spec.Skeleton.unenclosed_iff",
+    "ClarFries.Spec.Skeleton.flipConnected_iff",
+    "ClarFries.flipConnected_decision",
+    "ClarFries.bipartite_flipConnected_decision",
+    "ClarFries.bipartite_flipConnected_flow_decision"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

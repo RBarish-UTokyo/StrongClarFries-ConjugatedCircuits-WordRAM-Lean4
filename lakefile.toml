@@ -1,0 +1,39 @@
+name = "StrongClarFries"
+defaultTargets = ["WordRAM", "Kasteleyn", "NestedDissection", "PlanarSeparator", "PlanarFlow", "ClarFries", "Challenge", "Solution", "Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "WordRAM"
+
+[[lean_lib]]
+name = "Kasteleyn"
+
+[[lean_lib]]
+name = "NestedDissection"
+
+[[lean_lib]]
+name = "PlanarSeparator"
+
+[[lean_lib]]
+name = "PlanarFlow"
+
+[[lean_lib]]
+name = "ClarFries"
+
+# Challenge.lean states the targets (from WordRAM/Spec.lean, ClarFries/Spec.lean and
+# ClarFries/Theorems.lean); Solution.lean proves them.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"

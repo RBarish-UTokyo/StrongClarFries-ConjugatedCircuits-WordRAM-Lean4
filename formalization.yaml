@@ -1,0 +1,356 @@
+# formalization.yaml, schema v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "A proof of the strong Clar-Fries conjecture and its converse for aromatic hydrocarbons and carbon nanotori, with exact algorithms for the hypothesis, in Lean 4"
+  description: >-
+    A Lean 4 and Mathlib proof that the Clar and Fries rules of benzenoid
+    aromaticity agree. For the carbon skeleton of a polycyclic aromatic
+    hydrocarbon in which no conjugated circuit (an alternating cycle of a
+    Kekule structure) encloses a cavity or a non-hexagonal face, and for every
+    carbon nanotorus in which any two distinct faces share at most one bond
+    (with no enclosure hypothesis in that class), Lean proves: (A) every
+    maximum Clar set is shown by a Fries structure, reached from any Kekule
+    structure showing the set by flipping some of its sextets; (B) the
+    benzene-like hexagonal faces of every Fries structure include a maximum
+    Clar set. Statement B is the strong Clar-Fries conjecture (for fusenes,
+    Conjecture 2 of Fowler, Myrvold and Bird, 2012) and implies the weak one
+    (their Conjecture 1). On these nanotori the Fries number is twice the Clar
+    number. The hypothesis holds exactly when every Kekule structure is
+    reached from every other by flipping benzene-like hexagonal faces
+    (pairwise reachability, which holds when there is no Kekule structure),
+    and whether a skeleton has a Kekule structure and satisfies the hypothesis
+    is decided exactly by single programs on an explicit word RAM, each reading
+    the encoded molecular graph (its drawing, with the outer face and the
+    defect faces) and printing [1] iff a Kekule structure exists and no
+    conjugated circuit encloses a defect: for every skeleton in
+    O((d + 1) n^4) steps (n atoms, d defects), by Pfaffians modulo the first
+    2|E| + 3 primes, and for every skeleton with a bipartite graph in
+    O(n^(3/2)) steps, by computing a 2-colouring, Hopcroft-Karp and two
+    searches on the faces and defects, and in O(n log^3 n) steps, with the
+    Kekule structure found by the maximum-flow algorithm of Borradaile, Klein,
+    Mozes, Nussbaum and Wulff-Nilsen. Each program does all the work itself,
+    with words of O(log n) bits, and every step is charged: its component
+    programs run inside it through an interpreter proved
+    correct on the word RAM, and the inputs between them are computed by the
+    program.
+    Skeletons are finite graphs with a rotation system satisfying Euler's
+    formula; Kekule structures are Mathlib perfect matchings. The proofs use only the axioms
+    propext, Classical.choice and Quot.sound.
+  authors:
+    - "Robert D. Barish"
+    - "Tetsuo Shibuya"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Robert D. Barish"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000116&version=2"
+    relationship: builds-on
+    note: >-
+      A proof of the strong Clar-Fries conjecture and its converse for fusenes,
+      in Lean 4 (PALOMAR-2026-11-29-000116 v2), by Robert D. Barish. This entry
+      generalizes its theorems from fusenes (skeletons without defects) to
+      skeletons with defects and to carbon nanotori. It shares the planar part
+      of the library ClarFries (heights and the plane case of Theorems A and
+      B): 8 modules unchanged and 14 in an extended form.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000032&version=1"
+    relationship: adapts
+    note: >-
+      Flip connectivity of perfect matchings under hexagonal face flips,
+      decided exactly by Pfaffians modulo the first 2|E| + 3 primes, on a word
+      RAM, in Lean 4 (PALOMAR-2026-11-28-000032 v1), by Robert D. Barish.
+      The library statement Spec.DeterministicPfaffianTest
+      (ClarFries/Decide/Runs.lean) is that entry's statement, restated for
+      Spec.Skeleton, and the program of Spec.PfaffianDecision runs its
+      programs through an interpreter; the modules of the Pfaffian test
+      (ClarFries/Decide/Deterministic.lean, KasteleynHex.lean, Parity.lean,
+      ParityMachine.lean, ParityPipeline.lean, ParityTest.lean,
+      PfaffianRun.lean, Primality.lean) are adapted from that entry, with its
+      names of the library (FlipConnectivity) and of the plane graph
+      (PlaneHexGraph) replaced by ClarFries and Skeleton;
+      Kasteleyn/Machine/Ray.lean, Kasteleyn/Machine/RayBridge.lean and
+      NestedDissection/RandomPrime.lean are reused unchanged.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000001&version=2"
+    relationship: builds-on
+    note: >-
+      Flows and shortest paths in plane graphs, with machine programs including
+      the maximum-flow algorithm of Borradaile, Klein, Mozes, Nussbaum and
+      Wulff-Nilsen, in Lean 4 (PALOMAR-2026-11-20-000001 v2), by Robert D.
+      Barish. Reused unchanged: every module of PlanarFlow/ except the five new
+      modules PlanarFlow/BKMNW/PmIso.lean, PmNet.lean, PmEnc.lean, PmDec.lean
+      and PmPipe.lean (the matching network); every module of
+      PlanarSeparator/, every module of WordRAM/ except the two new modules
+      WordRAM/Machine/Interp.lean and WordRAM/Machine/Copy.lean (the
+      interpreter), and the root module WordRAM.lean; the
+      modules of NestedDissection/ other than RandomPrime.lean;
+      Kasteleyn/Spec.lean, Kasteleyn/Plane/Cochain.lean and
+      Kasteleyn/Plane/Map.lean. The maximum-flow program run by the program of
+      Spec.BipartiteFlowDecision is the program of that entry's theorem
+      PlanarFlow.maxflow_machine.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-21-000007&version=2"
+    relationship: builds-on
+    note: >-
+      The planar separator theorem and nested dissection, with a linear-time
+      separator program on a word RAM, in Lean 4 (PALOMAR-2026-11-21-000007
+      v2), by Robert D. Barish. Reused unchanged, through the PlanarMaxFlow
+      entry: the modules of WordRAM/, 34 modules of PlanarSeparator/ and 8
+      modules of NestedDissection/.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000015&version=2"
+    relationship: builds-on
+    note: >-
+      Kasteleyn orientations and the Pfaffian method for plane graphs, with a
+      linear-time orientation, in Lean 4 (PALOMAR-2026-11-20-000015 v2), by
+      Robert D. Barish. Reused unchanged: every module of Kasteleyn/ except
+      Kasteleyn/Machine/Ray.lean and Kasteleyn/Machine/RayBridge.lean (from
+      PALOMAR-2026-11-28-000032 v1). The orientation program run by the
+      program of Spec.PfaffianDecision is that entry's.
+
+classification:
+  arxiv: [math.CO, cs.DS, physics.chem-ph]
+  msc2020: ["05C70", "05C10", "05C85", "05C92", "92E10", "68Q25", "68V20"]
+
+sources:
+  - title: "Prose proof of the strong Clar-Fries conjecture and its converse"
+    authors:
+      - "Robert D. Barish"
+      - "Tetsuo Shibuya"
+    type: manuscript
+    relationship: formalizes
+    note: >-
+      The Lean proofs of the ten compared theorems are based on a prose proof
+      (by Robert D. Barish and Tetsuo Shibuya), which will appear in a
+      forthcoming manuscript.
+  - title: "Counterexamples to a proposed algorithm for Fries structures of benzenoids"
+    authors:
+      - "P. W. Fowler"
+      - "W. Myrvold"
+      - "W. H. Bird"
+    type: paper
+    location: "Journal of Mathematical Chemistry 50 (2012), 2408-2426"
+    relationship: background
+    note: >-
+      States the weak and the strong Clar-Fries conjecture for benzenoids
+      (Conjectures 1 and 2). theorem_B proves Conjecture 2 for all fusenes.
+  - title: "Construction and enumeration of regular maps on the torus"
+    authors:
+      - "A. Altshuler"
+    type: paper
+    location: "Discrete Mathematics 4 (1973), 201-217"
+    relationship: background
+    note: >-
+      Every cubic map on the torus all of whose faces are hexagons is a
+      quotient of the honeycomb by a lattice of translations. The
+      structure Nanotorus is defined directly; the ten compared theorems do
+      not use this classification.
+  - title: "Dimer statistics and phase transitions"
+    authors:
+      - "P. W. Kasteleyn"
+    type: paper
+    location: "Journal of Mathematical Physics 4 (1963), 287-293"
+    relationship: background
+    note: >-
+      Kasteleyn orientations of plane graphs and the Pfaffian of the signed
+      adjacency matrix, whose square is the determinant computed by the
+      program of ClarFries.flipConnected_decision.
+  - title: "An n^(5/2) algorithm for maximum matchings in bipartite graphs"
+    authors:
+      - "J. E. Hopcroft"
+      - "R. M. Karp"
+    type: paper
+    location: "SIAM Journal on Computing 2 (1973), 225-231"
+    relationship: background
+    note: >-
+      The maximum matching algorithm run by the program of
+      ClarFries.bipartite_flipConnected_decision.
+  - title: "Multiple-source multiple-sink maximum flow in directed planar graphs in near-linear time"
+    authors:
+      - "G. Borradaile"
+      - "P. N. Klein"
+      - "S. Mozes"
+      - "Y. Nussbaum"
+      - "C. Wulff-Nilsen"
+    type: paper
+    location: "SIAM Journal on Computing 46 (2017), 1280-1303"
+    relationship: background
+    note: >-
+      The maximum-flow algorithm run by the program of
+      ClarFries.bipartite_flipConnected_flow_decision. Its formalization on the
+      word RAM (PlanarFlow.maxflow_machine) is reused unchanged from the Palomar
+      entry PALOMAR-2026-11-20-000001 v2 of Robert D. Barish; the libraries
+      Kasteleyn, PlanarSeparator, NestedDissection and WordRAM likewise reuse
+      the entries PALOMAR-2026-11-20-000015 v2, PALOMAR-2026-11-21-000007 v2 and
+      PALOMAR-2026-11-28-000032 v1 (see README.md).
+
+status:
+  scope: >-
+    Proved: ClarFries.theorem_A, ClarFries.theorem_B (plane skeletons under
+    the hypothesis Spec.Skeleton.Unenclosed), ClarFries.nanotorus_A,
+    ClarFries.nanotorus_B and ClarFries.nanotorus_fries_eq_two_clar (carbon
+    nanotori in which any two distinct faces share at most one bond, the field
+    Spec.Nanotorus.proper; within this class no enclosure hypothesis is
+    needed), ClarFries.Spec.Skeleton.unenclosed_iff (the enclosure lemma:
+    Spec.Skeleton.Unenclosed holds iff no conjugated circuit encloses a defect,
+    enclosure being defined on the rotation system),
+    ClarFries.Spec.Skeleton.flipConnected_iff (Spec.Skeleton.Unenclosed holds iff
+    every Kekule structure is reached from every other by single hexagonal face
+    flips, that is, pairwise reachability in the flip graph of the Kekule
+    structures, which holds when there is no Kekule structure),
+    ClarFries.flipConnected_decision (one word program reading the encoded
+    skeleton prints [1] iff it has a Kekule structure and no conjugated
+    circuit encloses a defect, O((d + 1) n^4) steps, for every skeleton),
+    ClarFries.bipartite_flipConnected_decision (the same for every skeleton
+    with a bipartite graph, the program computing a 2-colouring itself,
+    O(n^(3/2)) steps) and ClarFries.bipartite_flipConnected_flow_decision (the
+    same by the maximum-flow algorithm of Borradaile, Klein, Mozes, Nussbaum
+    and Wulff-Nilsen, O(n log^3 n) steps), all ten compared by lake comparator
+    with comparator.json. The three decision statements give one run of one
+    program on the encoded skeleton, with an existentially quantified constant
+    C in the step bound and a word bound C (n + 1)^k (words of O(log n) bits);
+    every step of the computation is charged. Their component programs
+    run inside them through an interpreter proved correct on the
+    word RAM (WordRAM/Machine/Interp.lean).
+    Skeletons are combinatorial drawings (rotation systems); no theorem relating rotation
+    systems to topological embeddings is formalized. Not covered: Moebius strips and Klein
+    bottles (orientation cover) and nanotube segments around which
+    conjugated circuits wrap.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "ClarFries.theorem_A"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.theorem_B"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.nanotorus_A"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.nanotorus_B"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.nanotorus_fries_eq_two_clar"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.Spec.Skeleton.unenclosed_iff"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.Spec.Skeleton.flipConnected_iff"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.flipConnected_decision"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.bipartite_flipConnected_decision"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.bipartite_flipConnected_flow_decision"
+      file: "ClarFries/Theorems.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-fable-5-1", "claude-opus-5-5"]
+      framework: "claude.ai"
+      tool_setup: >-
+        Claude Fable 5.1 and Claude Opus 5.5 (Anthropic) were used, as agents under the direction
+        of Robert D. Barish, for the statement file, the Lean proofs and the documentation. The
+        Lean proofs are based on a prose proof by Robert D. Barish and Tetsuo Shibuya; Robert D.
+        Barish set the task, the target statements and the requirements. Tools: Lean v4.35.0-rc2 and
+        Lake, Mathlib, the toolchain's lake comparator and independent kernels.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Robert D. Barish directed the work. Challenge.lean states the definitions of
+    WordRAM/Spec.lean and ClarFries/Spec.lean and the theorems of
+    ClarFries/Theorems.lean verbatim.
+review:
+  status: "author-verified"
+  reviewers:
+    - "Robert D. Barish"
+  notes: >-
+    Before submission, Robert D. Barish personally read the definitions and
+    the ten theorem statements of Challenge.lean (the definitions of
+    WordRAM/Spec.lean and ClarFries/Spec.lean and the statements of
+    ClarFries/Theorems.lean, verbatim) and checked them against the prose
+    proof on which the Lean proof is based. The Lean proofs themselves are
+    checked mechanically: by the AI agents described under automation (lake
+    build; lake comparator with comparator.json, which matched the statements
+    and in which the standard Lean kernel accepted the proofs; nanoda, run
+    separately on the comparator's export, accepted them; the paranoid Lean
+    kernel was not run to completion; the axiom audit of Audit.lean) and by
+    the registry's verification of the submitted commit.
+
+alignment:
+  namespace: "ClarFries"
+  statements:
+    - source: "Statement A, plane skeletons (every maximum Clar set is shown by a Fries structure)"
+      lean: "ClarFries.theorem_A"
+      module: "Solution"
+      status: proved
+    - source: "Statement B, plane skeletons (the strong Clar-Fries conjecture)"
+      lean: "ClarFries.theorem_B"
+      module: "Solution"
+      status: proved
+    - source: "Statement A, carbon nanotori in which distinct faces share at most one bond"
+      lean: "ClarFries.nanotorus_A"
+      module: "Solution"
+      status: proved
+    - source: "Statement B, carbon nanotori in which distinct faces share at most one bond"
+      lean: "ClarFries.nanotorus_B"
+      module: "Solution"
+      status: proved
+    - source: "Fries number twice the Clar number on carbon nanotori in which distinct faces share at most one bond (F = 2C)"
+      lean: "ClarFries.nanotorus_fries_eq_two_clar"
+      module: "Solution"
+      status: proved
+    - source: "The enclosure lemma (the hypothesis through conjugated circuits)"
+      lean: "ClarFries.Spec.Skeleton.unenclosed_iff"
+      module: "Solution"
+      status: proved
+    - source: "The hypothesis as flip connectivity of the Kekule structures"
+      lean: "ClarFries.Spec.Skeleton.flipConnected_iff"
+      module: "Solution"
+      status: proved
+    - source: "Exact decision by one word program of a Kekule structure together with the hypothesis, any skeleton, O((d + 1) n^4) steps"
+      lean: "ClarFries.flipConnected_decision"
+      module: "Solution"
+      status: proved
+    - source: "Exact decision by one word program of a Kekule structure together with the hypothesis, bipartite skeletons, O(n^(3/2)) steps"
+      lean: "ClarFries.bipartite_flipConnected_decision"
+      module: "Solution"
+      status: proved
+    - source: "Exact decision by one word program of a Kekule structure together with the hypothesis, bipartite skeletons, O(n log^3 n) steps"
+      lean: "ClarFries.bipartite_flipConnected_flow_decision"
+      module: "Solution"
+      status: proved
+
+acknowledgements: >-
+  Mathlib and the Lean community; the Lean toolchain's lake comparator and
+  independent kernels.
